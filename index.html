@@ -29,6 +29,35 @@
         .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0; border-top: 1px solid #eee; padding-top: 15px; }
         .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
         .lightbox img { max-width: 92%; max-height: 92%; object-fit: contain; }
+        
+        /* Кнопки перелистывания фото в лайтбоксе */
+.lb-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    font-size: 32px;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    user-select: none;
+    transition: 0.2s;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, 0.4); }
+.lb-prev { left: 20px; }
+.lb-next { right: 20px; }
+.lb-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
     </style>
 </head>
 <body>
@@ -60,9 +89,13 @@
         </div>
     </div>
 
-    <div id="lightboxModal" class="lightbox" onclick="this.style.display='none'">
-        <img id="lightboxImg" src="" alt="Полный размер">
-    </div>
+    <div id="lightboxModal" class="lightbox" onclick="if(event.target===this) this.style.display='none'">
+    <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">&#10094;</button>
+    <img id="lightboxImg" src="" alt="Полный размер" onclick="changePhoto(1)" title="Нажмите для следующего фото">
+    <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">&#10095;</button>
+    <div id="lbCounter" class="lb-counter"></div>
+</div>
+
 
     <script>
         const familyData = {
