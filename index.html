@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Семейное древо</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; margin: 0; }
+        h1 { color: #2c3e50; margin-bottom: 40px; }
+        .generation { display: flex; justify-content: center; }
+        .couple { display: flex; align-items: flex-start; }
+        .marriage-line { width: 60px; height: 3px; background: #95a5a6; margin-top: 60px; }
+        .person { background: white; border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 165px; min-height: 190px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
+        .person:hover { transform: translateY(-5px); border-color: #2980b9; }
+        .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa; border: 3px solid #ecf0f1; margin-bottom: 10px; }
+        .person .name { font-weight: bold; color: #333; font-size: 15px; line-height: 1.3; }
+        .person .role { font-size: 13px; color: #7f8c8d; margin-top: 6px; }
+        .connector-down { width: 3px; height: 40px; background: #95a5a6; }
+        .children-branch { display: flex; justify-content: center; gap: 60px; position: relative; padding-top: 25px; }
+        .children-branch::before { content: ''; position: absolute; top: 0; left: calc(25% + 10px); right: calc(25% + 10px); height: 3px; background: #95a5a6; }
+        .child-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; }
+        .child-wrapper::before { content: ''; position: absolute; top: -25px; width: 3px; height: 20px; background: #95a5a6; }
+        .child-wrapper::after { content: ''; position: absolute; top: -7px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #95a5a6; }
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: white; padding: 25px 30px; border-radius: 15px; max-width: 450px; width: 100%; max-height: 85vh; overflow-y: auto; text-align: center; position: relative; box-sizing: border-box; }
+        .close-btn { position: absolute; top: 12px; right: 18px; font-size: 26px; cursor: pointer; color: #aaa; }
+        .modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: #f8f9fa; margin-bottom: 12px; border: 4px solid #ecf0f1; cursor: zoom-in; }
+        .modal h2 { margin: 0 0 5px; color: #2c3e50; font-size: 20px; }
+        .modal-role { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; }
+        .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0; border-top: 1px solid #eee; padding-top: 15px; }
+        .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
+        .lightbox img { max-width: 92%; max-height: 92%; object-fit: contain; }
+    </style>
+</head>
+<body>
+
+    <h1>Древо</h1>
+
+    <div class="generation">
+        <div class="couple">
+            <div class="person" data-id="husband"></div>
+            <div class="marriage-line"></div>
+            <div class="person" data-id="wife"></div>
+        </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <div class="children-branch">
+        <div class="child-wrapper"><div class="person" data-id="son"></div></div>
+        <div class="child-wrapper"><div class="person" data-id="daughter"></div></div>
+    </div>
+
+    <div id="infoModal" class="modal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
+            <img id="modalImg" src="" alt="Фото" title="Нажмите для увеличения">
+            <h2 id="modalName"></h2>
+            <div id="modalRole" class="modal-role"></div>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="lightbox" onclick="this.style.display='none'">
+        <img id="lightboxImg" src="" alt="Полный размер">
+    </div>
+
+    <script>
+        const familyData = {
+            husband: {
+                name: "Дмитрий Николаевич Филатов",
+                role: "Глава семьи",
+                img: "Filatov_DN.jpg",
+                fullImg: "originals/Filatov_DN.jpg", // Если появится оригинал в папке originals/
+                desc: "Данные отсутствуют"
+            },
+            wife: {
+                name: "Анастасия Николаевна Зенина",
+                role: "Супруга",
+                img: "Zenina_AN.jpg",
+                fullImg: "originals/Zenina_AN.jpg", // Если появится оригинал в папке originals/
+                desc: "Данные отсутствуют"
+            },
+            son: {
+                name: "Алексей Петров",
+                role: "Сын",
+                img: "",
+                desc: "Данные отсутствуют"
+            },
+            daughter: {
+                name: "Елена Петрова",
+                role: "Дочь",
+                img: "",
+                desc: "Данные отсутствуют"
+            }
+        };
+
+        document.querySelectorAll('.person').forEach(card => {
+            const id = card.getAttribute('data-id');
+            const p = familyData[id];
+            if (p) {
+                card.innerHTML = `<img src="${p.img}" alt=""><div class="name">${p.name}</div><div class="role">${p.role}</div>`;
+                card.onclick = () => {
+                    document.getElementById('modalName').innerText = p.name;
+                    document.getElementById('modalRole').innerText = p.role;
+                    document.getElementById('modalDesc').innerText = p.desc;
+                    const mImg = document.getElementById('modalImg');
+                    mImg.src = p.img;
+                    mImg.onclick = () => {
+                        document.getElementById('lightboxImg').src = p.fullImg || p.img;
+                        document.getElementById('lightboxModal').style.display = 'flex';
+                    };
+                    document.getElementById('infoModal').style.display = 'flex';
+                };
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape") {
+                const lb = document.getElementById('lightboxModal');
+                if (lb.style.display === 'flex') lb.style.display = 'none';
+                else document.getElementById('infoModal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
