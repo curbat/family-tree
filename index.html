@@ -4,24 +4,33 @@
     <meta charset="UTF-8">
     <title>Семейное древо</title>
     <style>
+        /* Фон страницы и общее выравнивание элементов по центру */
         body { font-family: sans-serif; background: url('bg.jpg') no-repeat center center fixed;
 background-size: cover;
  display: flex; flex-direction: column; align-items: center; padding: 40px 20px; margin: 0; }
+        /* Заголовок страницы */
         h1 { color: #2c3e50; margin-bottom: 40px; }
+        /* Сетка поколения и блока супружеской пары */
         .generation { display: flex; justify-content: center; }
         .couple { display: flex; align-items: flex-start; }
+        /* Линия брака между супругами */
         .marriage-line { width: 60px; height: 3px; background: #95a5a6; margin-top: 60px; }
-        .person { background: white; border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 165px; min-height: 190px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
+        /* Карточка члена семьи (рамка, размеры, тень, анимация наведения) */
+        .person { background: url('card_bg.jpg') no-repeat center center; background-size: cover;
+; border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 165px; min-height: 190px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
         .person:hover { transform: translateY(-5px); border-color: #2980b9; }
+        /* Круглая фотография и подписи внутри карточки */
         .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa; border: 3px solid #ecf0f1; margin-bottom: 10px; }
         .person .name { font-weight: bold; color: #333; font-size: 15px; line-height: 1.3; }
         .person .role { font-size: 13px; color: #7f8c8d; margin-top: 6px; }
+        /* Соединительные линии и стрелки от родителей к детям */
         .connector-down { width: 3px; height: 40px; background: #95a5a6; }
         .children-branch { display: flex; justify-content: center; gap: 60px; position: relative; padding-top: 25px; }
         .children-branch::before { content: ''; position: absolute; top: 0; left: calc(25% + 10px); right: calc(25% + 10px); height: 3px; background: #95a5a6; }
         .child-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; }
         .child-wrapper::before { content: ''; position: absolute; top: -25px; width: 3px; height: 20px; background: #95a5a6; }
         .child-wrapper::after { content: ''; position: absolute; top: -7px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #95a5a6; }
+        /* Всплывающее окно с подробным описанием и прокруткой */
         .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
         .modal-content { background: white; padding: 25px 30px; border-radius: 15px; max-width: 450px; width: 100%; max-height: 85vh; overflow-y: auto; text-align: center; position: relative; box-sizing: border-box; }
         .close-btn { position: absolute; top: 12px; right: 18px; font-size: 26px; cursor: pointer; color: #aaa; }
@@ -29,6 +38,7 @@ background-size: cover;
         .modal h2 { margin: 0 0 5px; color: #2c3e50; font-size: 20px; }
         .modal-role { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; }
         .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0; border-top: 1px solid #eee; padding-top: 15px; }
+        /* Полноэкранный просмотрщик фото (лайтбокс) и кнопки листания */
         .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
         .lightbox img { max-width: 92%; max-height: 92%; object-fit: contain; }
         .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; font-size: 32px; padding: 15px 20px; cursor: pointer; border-radius: 8px; user-select: none; transition: 0.2s; }
@@ -36,6 +46,7 @@ background-size: cover;
         .lb-prev { left: 20px; }
         .lb-next { right: 20px; }
         .lb-counter { position: absolute; bottom: 20px; color: white; font-size: 16px; background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 20px; }
+        /* Контейнер даты брака над линией */
         .marriage-box { display: flex; flex-direction: column; align-items: center; margin-top: 42px; }
         .marriage-date { font-size: 12px; color: #555; background: #ffffff; padding: 2px 8px; border-radius: 10px; border: 1px solid #d0d7de; margin-bottom: 4px; white-space: nowrap; }
         .marriage-box .marriage-line { width: 85px; margin-top: 0; }
@@ -43,8 +54,10 @@ background-size: cover;
 </head>
 <body>
 
+    <!-- Заголовок древа -->
     <h1>Древо</h1>
 
+    <!-- Поколение 1: Родители и дата свадьбы -->
     <div class="generation">
         <div class="couple">
             <div class="person" data-id="husband"></div>
@@ -56,13 +69,16 @@ background-size: cover;
         </div>
     </div>
 
+    <!-- Вертикальная линия от родителей к ветке детей -->
     <div class="connector-down"></div>
 
+    <!-- Поколение 2: Дети -->
     <div class="children-branch">
         <div class="child-wrapper"><div class="person" data-id="son"></div></div>
         <div class="child-wrapper"><div class="person" data-id="daughter"></div></div>
     </div>
 
+    <!-- Скрытое всплывающее окно биографии -->
     <div id="infoModal" class="modal" onclick="if(event.target===this) this.style.display='none'">
         <div class="modal-content">
             <span class="close-btn" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
@@ -73,18 +89,21 @@ background-size: cover;
         </div>
     </div>
 
+    <!-- Скрытая полноэкранная галерея -->
     <div id="lightboxModal" class="lightbox" onclick="if(event.target===this) this.style.display='none'">
-        <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">&#10094;</button>
+        <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">❮</button>
         <img id="lightboxImg" src="" alt="Полный размер" onclick="changePhoto(1)" title="Нажмите для следующего фото">
-        <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">&#10095;</button>
+        <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">❯</button>
         <div id="lbCounter" class="lb-counter"></div>
     </div>
 
+    <!-- Подключение внешнего файла с базой данных -->
     <script src="data.js"></script>
     <script>
         let currentGallery = [];
         let currentIndex = 0;
 
+        // Показ текущего фото в полноэкранном режиме и управление стрелками
         function showLightboxPhoto() {
             document.getElementById('lightboxImg').src = currentGallery[currentIndex];
             const hasMany = currentGallery.length > 1;
@@ -95,12 +114,14 @@ background-size: cover;
             if (hasMany) counter.innerText = `${currentIndex + 1} / ${currentGallery.length}`;
         }
 
+        // Переключение фото вперед или назад
         function changePhoto(step) {
             if (currentGallery.length <= 1) return;
             currentIndex = (currentIndex + step + currentGallery.length) % currentGallery.length;
             showLightboxPhoto();
         }
 
+        // Заполнение карточек на схеме данными из data.js
         document.querySelectorAll('.person').forEach(card => {
             const id = card.getAttribute('data-id');
             const p = familyData[id];
@@ -122,7 +143,7 @@ background-size: cover;
                 };
             }
         });
-
+        // Подстановка дат браков над линией из блока marriages в data.js
         if (typeof marriages !== 'undefined') {
             document.querySelectorAll('.marriage-box').forEach(box => {
                 const mId = box.getAttribute('data-marriage');
@@ -136,6 +157,7 @@ background-size: cover;
             });
         }
 
+        // Управление с клавиатуры (Esc закрывает окна, стрелки листают фото в галерее)
         document.addEventListener('keydown', e => {
             const lb = document.getElementById('lightboxModal');
             if (lb.style.display === 'flex') {
