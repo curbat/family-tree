@@ -29,35 +29,14 @@
         .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0; border-top: 1px solid #eee; padding-top: 15px; }
         .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
         .lightbox img { max-width: 92%; max-height: 92%; object-fit: contain; }
-        
-        /* Кнопки перелистывания фото в лайтбоксе */
-.lb-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    border: none;
-    font-size: 32px;
-    padding: 15px 20px;
-    cursor: pointer;
-    border-radius: 8px;
-    user-select: none;
-    transition: 0.2s;
-}
-.lb-btn:hover { background: rgba(255, 255, 255, 0.4); }
-.lb-prev { left: 20px; }
-.lb-next { right: 20px; }
-.lb-counter {
-    position: absolute;
-    bottom: 20px;
-    color: white;
-    font-size: 16px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 5px 15px;
-    border-radius: 20px;
-}
-
+        .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; font-size: 32px; padding: 15px 20px; cursor: pointer; border-radius: 8px; user-select: none; transition: 0.2s; }
+        .lb-btn:hover { background: rgba(255,255,255,0.4); }
+        .lb-prev { left: 20px; }
+        .lb-next { right: 20px; }
+        .lb-counter { position: absolute; bottom: 20px; color: white; font-size: 16px; background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 20px; }
+        .marriage-box { display: flex; flex-direction: column; align-items: center; margin-top: 42px; }
+        .marriage-date { font-size: 12px; color: #555; background: #ffffff; padding: 2px 8px; border-radius: 10px; border: 1px solid #d0d7de; margin-bottom: 4px; white-space: nowrap; }
+        .marriage-box .marriage-line { width: 85px; margin-top: 0; }
     </style>
 </head>
 <body>
@@ -67,7 +46,10 @@
     <div class="generation">
         <div class="couple">
             <div class="person" data-id="husband"></div>
-            <div class="marriage-line"></div>
+            <div class="marriage-box" data-marriage="mainCouple">
+                <div class="marriage-date"></div>
+                <div class="marriage-line"></div>
+            </div>
             <div class="person" data-id="wife"></div>
         </div>
     </div>
@@ -90,42 +72,32 @@
     </div>
 
     <div id="lightboxModal" class="lightbox" onclick="if(event.target===this) this.style.display='none'">
-    <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">&#10094;</button>
-    <img id="lightboxImg" src="" alt="Полный размер" onclick="changePhoto(1)" title="Нажмите для следующего фото">
-    <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">&#10095;</button>
-    <div id="lbCounter" class="lb-counter"></div>
-</div>
+        <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">&#10094;</button>
+        <img id="lightboxImg" src="" alt="Полный размер" onclick="changePhoto(1)" title="Нажмите для следующего фото">
+        <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">&#10095;</button>
+        <div id="lbCounter" class="lb-counter"></div>
+    </div>
 
-
+    <script src="data.js"></script>
     <script>
-        const familyData = {
-            husband: {
-                name: "Дмитрий Николаевич Филатов",
-                role: "Глава семьи",
-                img: "Filatov_DN.jpg",
-                fullImg: "originals/Filatov_DN.jpg", // Если появится оригинал в папке originals/
-                desc: "Данные отсутствуют"
-            },
-            wife: {
-                name: "Анастасия Николаевна Зенина",
-                role: "Супруга",
-                img: "Zenina_AN.jpg",
-                fullImg: "originals/Zenina_AN.jpg", // Если появится оригинал в папке originals/
-                desc: "р.≈22 или 28.04.1893г.-ум.26.10.1967г. похоронена на Ильинском кладбище (мог.2) г.Можайска. По мужу Филатова. Свадьба с Дмитрием Николаевичем Филатовым 30.04.1917г. В 1930-е годы сидела ≈ неделю в Бутырской тюрьме в г.Москве, была обвинена в сокрытии золота. Образование 4кл. Постоянно пускала в дом квартирантов. Именинны 28 апреля. В ВОВ попал снаряд в красильню. В 1936г., чтобы не раскулачили пришлось продать сушилку. Ей предлагали вступить в кооператив по краске вещей-отказалась. Умерла от инфезема (расширение легких-астма) сердечно-легочная недостаточность. 2-й муж Михаил Григорьевич Бодров**** р.≈1885г.-ум.17.05.1942г. в возрасте 57 лет, похоронен на Ильинском кладбище (мог.2) г.Можайска. Работал лесничим Тесовского леса Можайского р-на. Его образование-агроном. Стали вместе жить ≈ в 1933г. Он был официальный муж. см***"
-            },
-            son: {
-                name: "Любовь Дмитриевна Филатова",
-                role: "Дочь",
-                img: "Filatova_LD.jpg",
-                desc: "Данные отсутствуют"
-            },
-            daughter: {
-                name: "Нина Дмитриевна Филатова",
-                role: "Дочь",
-                img: "Filatova_ND.jpg",
-                desc: "р.17.08.1923г. -ум.28.05.2007г. Похоронена на Ильинском кладбище (мог.2) г.Можайска. В ВОВ была эвакуирована вместе с Люсей Бодровой в г.Куйбышев (Самара), где поступила в 1942г. и окончила Куйбышевский с/х техникум в 1944г. Познакомилась с Константином Петровичем Курбатовым на танцах в ДК в 1946г., свадьба состоялась 4.02.1947г., венчание в Ильинской церкви 9.05.1947г. Окончила Тимирязевскую с/х академию (факультет, на котором она училась перевели в г.Балашиху МО в имение князя Голицына и переименовали в Пушно-меховой институт), но диплом получила ВСХЗИО (Всесоюзный с/х заочный институт) в 1960г., специализация: плодоовощевод (ученый агроном). Работала в контрольно-семенной лаборатории, затем перевели заведующей лабораторией агрохимлаба 1965г.-1967г. (делали анализ земли). В доме на ул.Клементьевская, 15 (который принадлежал еще ее деду Николаю Петровичу Филатову) был мезонин (т.е. второй этаж), но 9.06.1947г. на Ферапонтов день погорели, т.к. взорвалась керосиновая лампа, пожарные вместо того чтобы тушить, все ценное разворовали. С 1966-67 головные боли. Именины 27.01. "
-            }
-        };
+        let currentGallery = [];
+        let currentIndex = 0;
+
+        function showLightboxPhoto() {
+            document.getElementById('lightboxImg').src = currentGallery[currentIndex];
+            const hasMany = currentGallery.length > 1;
+            document.getElementById('lbPrev').style.display = hasMany ? 'block' : 'none';
+            document.getElementById('lbNext').style.display = hasMany ? 'block' : 'none';
+            const counter = document.getElementById('lbCounter');
+            counter.style.display = hasMany ? 'block' : 'none';
+            if (hasMany) counter.innerText = `${currentIndex + 1} / ${currentGallery.length}`;
+        }
+
+        function changePhoto(step) {
+            if (currentGallery.length <= 1) return;
+            currentIndex = (currentIndex + step + currentGallery.length) % currentGallery.length;
+            showLightboxPhoto();
+        }
 
         document.querySelectorAll('.person').forEach(card => {
             const id = card.getAttribute('data-id');
@@ -139,7 +111,9 @@
                     const mImg = document.getElementById('modalImg');
                     mImg.src = p.img;
                     mImg.onclick = () => {
-                        document.getElementById('lightboxImg').src = p.fullImg || p.img;
+                        currentGallery = p.gallery || [p.fullImg || p.img];
+                        currentIndex = 0;
+                        showLightboxPhoto();
                         document.getElementById('lightboxModal').style.display = 'flex';
                     };
                     document.getElementById('infoModal').style.display = 'flex';
@@ -147,11 +121,27 @@
             }
         });
 
+        if (typeof marriages !== 'undefined') {
+            document.querySelectorAll('.marriage-box').forEach(box => {
+                const mId = box.getAttribute('data-marriage');
+                const dateEl = box.querySelector('.marriage-date');
+                if (marriages[mId]) {
+                    dateEl.innerText = marriages[mId];
+                } else {
+                    dateEl.style.display = 'none';
+                    box.style.marginTop = '60px';
+                }
+            });
+        }
+
         document.addEventListener('keydown', e => {
-            if (e.key === "Escape") {
-                const lb = document.getElementById('lightboxModal');
-                if (lb.style.display === 'flex') lb.style.display = 'none';
-                else document.getElementById('infoModal').style.display = 'none';
+            const lb = document.getElementById('lightboxModal');
+            if (lb.style.display === 'flex') {
+                if (e.key === "Escape") lb.style.display = 'none';
+                if (e.key === "ArrowRight") changePhoto(1);
+                if (e.key === "ArrowLeft") changePhoto(-1);
+            } else if (e.key === "Escape") {
+                document.getElementById('infoModal').style.display = 'none';
             }
         });
     </script>
