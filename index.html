@@ -3,77 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <title>Семейное древо</title>
-    <link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
- 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+
     <style>
         /* Фон страницы и общее выравнивание элементов по центру */
-        body { font-family: 'PT Serif', Georgia, serif; color: #090500;font-size: 18px;
- background: url('bg.jpg') no-repeat center center fixed;
-background-size: cover;
- display: flex; flex-direction: column; align-items: center; padding: 40px 20px; margin: 0; }
+        body { font-family: 'PT Serif', Georgia, serif; color: #090500; font-size: 18px;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex; flex-direction: column; align-items: center; padding: 40px 20px; margin: 0; }
+
         /* Заголовок страницы */
         h1 { color: #2c3e50; margin-bottom: 40px; }
+
         /* Сетка поколения и блока супружеской пары */
         .generation { display: flex; justify-content: center; }
         .couple { display: flex; align-items: flex-start; }
+
         /* Линия брака между супругами */
-        .marriage-line { width: 60px; height: 3px; background: #95a5a6; margin-top: 60px; }
+        .marriage-line { width: 70px; height: 3px; background: #95a5a6; margin-top: 60px; }
+
         /* Карточка члена семьи (рамка, размеры, тень, анимация наведения) */
         .person { background: url('card_bg.jpg') no-repeat center center; background-size: cover;
-; border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 150px; min-height: 210px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
+            border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 150px; min-height: 210px;
+            display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
         .person:hover { transform: translateY(-5px); border-color: #2980b9; }
+
         /* Круглая фотография и подписи внутри карточки */
-        .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa; border: 3px solid #ecf0f1; margin-bottom: 10px; }
+        .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa;
+            border: 3px solid #ecf0f1; margin-bottom: 10px; }
         .person .name { font-weight: bold; color: #333; font-size: 15px; line-height: 1.3; }
         .person .role { font-size: 13px; color: #7f8c8d; margin-top: 6px; }
-        /* Соединительные линии и стрелки от родителей к детям */
-        
+
         /* Вертикальная линия вниз от брака родителей */
-.connector-down { width: 2px; height: 30px; background: #795548; margin: 0 auto; }
+        .connector-down { width: 2px; height: 26px; background: #795548; margin: 0 auto; }
 
-/* Ряд детей */
-.children-branch { display: flex; justify-content: center; position: relative; }
+        /* Ряд детей: обёртки стоят вплотную, между ними только их внутренние отступы */
+        .children-branch { display: flex; justify-content: center; }
 
-/* Каждый блок ребенка сам рисует над собой ветку */
-.child-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; padding: 25px 25px 0 25px; }
+        /* Каждый блок ребенка сам рисует над собой ветку */
+        .child-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 0; }
 
-/* Вертикальная палочка от перекладины вниз к ребенку */
-.child-wrapper::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 25px; background: #795548; }
+        /* Вертикальная палочка от перекладины вниз к ребенку */
+        .child-wrapper::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 24px; background: #795548; }
 
-/* Горизонтальная перекладина над ребенком */
-.child-wrapper::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #795548; }
+        /* Горизонтальная перекладина над ребенком */
+        .child-wrapper::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #795548; }
 
-/* У первого ребенка убираем левый хвост перекладины */
-.child-wrapper:first-child::after { left: 50%; width: 50%; }
+        /* У первого ребенка убираем левый хвост перекладины */
+        .child-wrapper:first-child::after { left: 50%; width: 50%; }
 
-/* У последнего ребенка убираем правый хвост перекладины */
-.child-wrapper:last-child::after { width: 50%; }
+        /* У последнего ребенка убираем правый хвост перекладины */
+        .child-wrapper:last-child::after { width: 50%; }
 
-/* Если ребенок в ветке один — горизонтальная перекладина скрывается */
-.child-wrapper:only-child::after { display: none; }
+        /* Если ребенок в ветке один — горизонтальная перекладина скрывается */
+        .child-wrapper:only-child::after { display: none; }
 
-                        
-               /* Всплывающее окно с подробным описанием и прокруткой */
-        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
-        .modal-content { background: url('card_bg.jpg') no-repeat center center; background-size: cover; padding: 25px 30px; border-radius: 15px; max-width: 450px; width: 100%; max-height: 85vh; overflow-y: auto; text-align: center; position: relative; box-sizing: border-box; }
+        /* Держатель поддерева: нулевая ширина, чтобы ветка детей и внуков
+           не распирала ряд братьев и сестер, а центрировалась под своей парой */
+        .branch-holder { width: 0; display: flex; justify-content: center; }
+        .branch-holder > * { flex-shrink: 0; }
+
+        /* Всплывающее окно с подробным описанием и прокруткой */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: url('card_bg.jpg') no-repeat center center; background-size: cover;
+            padding: 25px 30px; border-radius: 15px; max-width: 450px; width: 100%; max-height: 85vh; overflow-y: auto;
+            text-align: center; position: relative; box-sizing: border-box; }
         .close-btn { position: absolute; top: 12px; right: 18px; font-size: 26px; cursor: pointer; color: #aaa; }
-        .modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: #f8f9fa; margin-bottom: 12px; border: 4px solid #ecf0f1; cursor: zoom-in; }
+        .modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: #f8f9fa;
+            margin-bottom: 12px; border: 4px solid #ecf0f1; cursor: zoom-in; }
         .modal h2 { margin: 0 0 5px; color: #2c3e50; font-size: 20px; }
         .modal-role { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; }
-        .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0; border-top: 1px solid #eee; padding-top: 15px; }
+        .modal p { color: #444; font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-line; margin: 0;
+            border-top: 1px solid #eee; padding-top: 15px; }
+
         /* Полноэкранный просмотрщик фото (лайтбокс) и кнопки листания */
-        .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
+        .lightbox { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
         .lightbox img { max-width: 92%; max-height: 92%; object-fit: contain; }
-        .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; font-size: 32px; padding: 15px 20px; cursor: pointer; border-radius: 8px; user-select: none; transition: 0.2s; }
+        .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2);
+            color: white; border: none; font-size: 32px; padding: 15px 20px; cursor: pointer; border-radius: 8px;
+            user-select: none; transition: 0.2s; }
         .lb-btn:hover { background: rgba(255,255,255,0.4); }
         .lb-prev { left: 20px; }
         .lb-next { right: 20px; }
-        .lb-counter { position: absolute; bottom: 20px; color: white; font-size: 16px; background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 20px; }
+        .lb-counter { position: absolute; bottom: 20px; color: white; font-size: 16px; background: rgba(0,0,0,0.5);
+            padding: 5px 15px; border-radius: 20px; }
+
         /* Контейнер даты брака над линией */
         .marriage-box { display: flex; flex-direction: column; align-items: center; margin-top: 42px; }
-        .marriage-date { font-size: 12px; color: #555; background: #ffffff; padding: 2px 8px; border-radius: 10px; border: 1px solid #d0d7de; margin-bottom: 4px; white-space: nowrap; }
+        .marriage-date { font-size: 12px; color: #555; background: #ffffff; padding: 2px 8px; border-radius: 10px;
+            border: 1px solid #d0d7de; margin-bottom: 4px; white-space: nowrap; }
         .marriage-box .marriage-line { width: 85px; margin-top: 0; }
     </style>
 </head>
@@ -82,43 +105,78 @@ background-size: cover;
     <!-- Заголовок древа -->
     <h1>Древо</h1>
 
-    <!-- Поколение 1: Родители и дата свадьбы -->
+    <!-- САМЫЙ ВЕРХНИЙ УРОВЕНЬ: РОДИТЕЛИ ЗЕНИНЫХ -->
     <div class="generation">
         <div class="couple">
-            <div class="person" data-id="wife"></div>
-            <div class="marriage-box" data-marriage="mainCouple">
+            <div class="person" data-id="RybinskayaAA"></div>
+            <div class="marriage-box" data-marriage="zeninParents">
                 <div class="marriage-date"></div>
                 <div class="marriage-line"></div>
             </div>
-            <div class="person" data-id="husband"></div>
+            <div class="person" data-id="ZeninAA"></div>
         </div>
     </div>
 
-    <!-- Вертикальная линия от родителей к ветке детей -->
+    <!-- Линия вниз от родителей Зениных к их детям -->
     <div class="connector-down"></div>
 
-    <!-- Поколение 2: Дети -->
-        <div class="children-branch">
-        <div class="child-wrapper"><div class="person" data-id="son"></div></div>
-        <div class="child-wrapper">
-            <div class="couple">
-                <div class="person" data-id="daughter"></div>
-                <div class="marriage-box" data-marriage="ninaCouple">
-                    <div class="marriage-date"></div>
-                    <div class="marriage-line"></div>
-                        </div>
-
-    <div class="connector-down"></div>
-
+    <!-- ПОКОЛЕНИЕ 1: ДВА БРАТА СЛЕВА + СЕМЬЯ АНАСТАСИИ И ДМИТРИЯ СПРАВА -->
     <div class="children-branch">
 
-                    
+        <!-- Брат 1 -->
+        <div class="child-wrapper">
+            <div class="person" data-id="zenin_brother_1"></div>
+        </div>
+
+        <!-- Брат 2 -->
+        <div class="child-wrapper">
+            <div class="person" data-id="zenin_brother_2"></div>
+        </div>
+
+        <!-- Семья Анастасии и Дмитрия (их поддерево не распирает ряд: см. .branch-holder) -->
+        <div class="child-wrapper">
+            <div class="couple">
+                <div class="person" data-id="wife"></div>
+                <div class="marriage-box" data-marriage="mainCouple">
+                    <div class="marriage-date"></div>
+                    <div class="marriage-line"></div>
                 </div>
-                <div class="person" data-id="husband_nina"></div>
+                <div class="person" data-id="husband"></div>
+            </div>
+
+            <!-- Линия вниз к их детям -->
+            <div class="connector-down"></div>
+
+            <div class="branch-holder">
+                <div class="children-branch">
+                    <div class="child-wrapper">
+                        <div class="person" data-id="son"></div>
+                    </div>
+                    <div class="child-wrapper">
+                        <div class="couple">
+                            <div class="person" data-id="daughter"></div>
+                            <div class="marriage-box" data-marriage="ninaCouple">
+                                <div class="marriage-date"></div>
+                                <div class="marriage-line"></div>
+                            </div>
+                            <div class="person" data-id="husband_nina"></div>
+                        </div>
+
+                        <!-- Ветка вниз к троим детям Нины и Константина -->
+                        <div class="connector-down"></div>
+
+                        <div class="branch-holder">
+                            <div class="children-branch">
+                                <div class="child-wrapper"><div class="person" data-id="child_nina_1"></div></div>
+                                <div class="child-wrapper"><div class="person" data-id="child_nina_2"></div></div>
+                                <div class="child-wrapper"><div class="person" data-id="child_nina_3"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-
 
     <!-- Скрытое всплывающее окно биографии -->
     <div id="infoModal" class="modal" onclick="if(event.target===this) this.style.display='none'">
@@ -133,9 +191,9 @@ background-size: cover;
 
     <!-- Скрытая полноэкранная галерея -->
     <div id="lightboxModal" class="lightbox" onclick="if(event.target===this) this.style.display='none'">
-        <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">❮</button>
+        <button id="lbPrev" class="lb-btn lb-prev" onclick="changePhoto(-1)">&#10094;</button>
         <img id="lightboxImg" src="" alt="Полный размер" onclick="changePhoto(1)" title="Нажмите для следующего фото">
-        <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">❯</button>
+        <button id="lbNext" class="lb-btn lb-next" onclick="changePhoto(1)">&#10095;</button>
         <div id="lbCounter" class="lb-counter"></div>
     </div>
 
@@ -185,6 +243,7 @@ background-size: cover;
                 };
             }
         });
+
         // Подстановка дат браков над линией из блока marriages в data.js
         if (typeof marriages !== 'undefined') {
             document.querySelectorAll('.marriage-box').forEach(box => {
