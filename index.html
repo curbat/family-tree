@@ -124,24 +124,24 @@
         <!-- Пара родителей Рыбинской Агриппы Алексеевны -->
         <div class="couple-wrapper">
             <div class="couple">
-                <div class="person" data-id="RybinskAlexey"></div>
+                <div class="person" data-id="RybinskayaME"></div>
                 <div class="marriage-box" data-marriage="rybinskFish">
                     <div class="marriage-date"></div>
                     <div class="marriage-line"></div>
                 </div>
-                <div class="person" data-id="RybinskAlexeyWife"></div>
+                <div class="person" data-id="MochinAE"></div>
             </div>
         </div>
 
         <!-- Пара родителей Зенина Николая Андреевича -->
         <div class="couple-wrapper">
             <div class="couple">
-                <div class="person" data-id="ZeninAndrey"></div>
+                <div class="person" data-id="ZeninaMS"></div>
                 <div class="marriage-box" data-marriage="zeninFish">
                     <div class="marriage-date"></div>
                     <div class="marriage-line"></div>
                 </div>
-                <div class="person" data-id="ZeninAndreyWife"></div>
+                <div class="person" data-id="ZeninAI"></div>
             </div>
         </div>
     </div>
@@ -175,7 +175,7 @@
                 <div class="marriage-date"></div>
                 <div class="marriage-line"></div>
             </div>
-            <div class="person" data-id="ZeninAA"></div>
+            <div class="person" data-id="ZeninNA"></div>
         </div>
     </div>
 
@@ -265,34 +265,7 @@
         let currentGallery = [];
         let currentIndex = 0;
 
-        // Рыба: заготовки предков до появления данных в data.js.
-        // Если в data.js появятся записи с теми же ключами — они автоматически перекроют заготовки
-        const fishData = {
-            RybinskAlexey: {
-                name: "Имя не установлено",
-                role: "Отец ПрапраБабушки",
-                img: "originals/no-photo.jpg",
-                desc: "Данных нет. Начало XIX века."
-            },
-            RybinskAlexeyWife: {
-                name: "Имя не установлено",
-                role: "Мать ПрапраБабушки",
-                img: "originals/no-photo.jpg",
-                desc: "Данных нет. Начало XIX века."
-            },
-            ZeninAndrey: {
-                name: "Имя не установлено",
-                role: "Отец ПрапраДеда",
-                img: "originals/no-photo.jpg",
-                desc: "Данных нет. Начало XIX века."
-            },
-            ZeninAndreyWife: {
-                name: "Имя не установлено",
-                role: "Мать ПрапраДеда",
-                img: "originals/no-photo.jpg",
-                desc: "Данных нет. Начало XIX века."
-            }
-        };
+        
 
         // Если data.js не загрузился — показываем понятную плашку вместо молчаливых пустых карточек
         const hasData = (typeof familyData !== 'undefined');
