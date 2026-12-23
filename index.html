@@ -31,8 +31,11 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
         .person:hover { transform: translateY(-5px); border-color: #2980b9; }
 
-        /* Круглая фотография и подписи внутри карточки */
-        .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa;
+        /* Круглая фотография и подписи внутри карточки 
+        .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: #f8f9fa; */
+            .person img { width: 95px; height: 95px; border-radius: 50%; object-fit: contain; background: url('card_bg.jpg') no-repeat center center; background-size: cover; }
+.person img[src=""] { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); • box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15);}
+
             border: 3px solid #ecf0f1; margin-bottom: 10px; }
         .person .name { font-weight: bold; color: #333; font-size: 15px; line-height: 1.3; }
         .person .role { font-size: 13px; color: #7f8c8d; margin-top: 6px; }
@@ -80,7 +83,10 @@
             padding: 25px 30px; border-radius: 15px; max-width: 450px; width: 100%; max-height: 85vh; overflow-y: auto;
             text-align: center; position: relative; box-sizing: border-box; }
         .close-btn { position: absolute; top: 12px; right: 18px; font-size: 26px; cursor: pointer; color: #aaa; }
-        .modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: #f8f9fa;
+        /*.modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: #f8f9fa;*/
+            .modal img { width: 150px; height: 150px; border-radius: 50%; object-fit: contain; background: url('card_bg.jpg') no-repeat center center; background-size: cover; }
+.person img[src=""] { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); • box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15);}
+
             margin-bottom: 12px; border: 4px solid #ecf0f1; cursor: zoom-in; }
         .modal h2 { margin: 0 0 5px; color: #2c3e50; font-size: 20px; }
         .modal-role { color: #7f8c8d; font-size: 14px; margin-bottom: 15px; }
