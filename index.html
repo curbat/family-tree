@@ -26,7 +26,7 @@
 
         /* Карточка члена семьи (рамка, размеры, тень, анимация наведения) */
         .person { background: url('card_bg.jpg') no-repeat center center; background-size: cover;
-            border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 150px; min-height: 210px;
+            border: 2px solid #3498db; border-radius: 12px; padding: 15px; width: 150px; min-height: 235px;
             display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box; transition: 0.2s; }
         .person:hover { transform: translateY(-5px); border-color: #2980b9; }
@@ -126,67 +126,88 @@
     <h1>Древо</h1>
 
     <!-- САМЫЙ ВЕРХНИЙ ЯРУС (РЫБА): РОДИТЕЛИ ПРЕДКОВ, НАЧАЛО XIX ВЕКА -->
-    <div class="parents-row">
-        <!-- Пара родителей Рыбинской Агриппы Алексеевны -->
-        <div class="couple-wrapper">
-            <div class="couple">
-                <div class="person" data-id="RybinskayaME"></div>
-                <div class="marriage-box" data-marriage="rybinskFish">
-                    <div class="marriage-date"></div>
-                    <div class="marriage-line"></div>
-                </div>
-                <div class="person" data-id="MochinAE"></div>
-            </div>
-        </div>
-
-        <!-- Пара родителей Зенина Николая Андреевича -->
-        <div class="couple-wrapper">
-            <div class="couple">
-                <div class="person" data-id="ZeninaMS"></div>
-                <div class="marriage-box" data-marriage="zeninFish">
-                    <div class="marriage-date"></div>
-                    <div class="marriage-line"></div>
-                </div>
-                <div class="person" data-id="ZeninAI"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Линия вниз от перекладины к браку Рыбинской и Зенина -->
-        <!-- Две раздельные «ступеньки» от каждой верхней пары к своему ребенку -->
-           <div style="display: flex; justify-content: center; gap: 205px;">
+        <!-- ОБЩИЙ КОНТЕЙНЕР ВЕРХНИХ ПОКОЛЕНИЙ (ВЫРАВНЕН ПО КАРТОЧКЕ ДМИТРИЯ) -->
+    <div style="display: flex; flex-direction: column; align-items: center;">
         
-        <!-- Левая линия: от родителей Рыбинской к Агриппе -->
-        <div style="position: relative; width: 106px; height: 28px;">
-            <div style="position: absolute; top: 0; left: 0; width: 2px; height: 15px; background: #795548;"></div>
-            <div style="position: absolute; top: 14px; left: 0; width: 100%; height: 2px; background: #795548;"></div>
-            <div style="position: absolute; top: 14px; right: 0; width: 2px; height: 14px; background: #795548;"></div>
-        </div>
+        <!-- СДВИГ ВЛЕВО ДЛЯ ВЕТКИ ЗЕНИНЫХ (чтобы центрировать её над их 4 детьми) -->
+        <div style="display: flex; flex-direction: column; align-items: center; transform: translateX(-118px);">
+            
+            <!-- САМЫЙ ВЕРХНИЙ ЯРУС (РЫБА): РОДИТЕЛИ ПРЕДКОВ -->
+            <div class="parents-row">
+                <!-- Пара родителей Рыбинской Агриппы Алексеевны -->
+                <div class="couple-wrapper">
+                    <div class="couple">
+                        <div class="person" data-id="RybinskayaME"></div>
+                        <div class="marriage-box" data-marriage="rybinskFish">
+                            <div class="marriage-date"></div>
+                            <div class="marriage-line"></div>
+                        </div>
+                        <div class="person" data-id="MochinAE"></div>
+                    </div>
+                </div>
 
-        <!-- Правая линия: от родителей Зенина к Николаю -->
-        <div style="position: relative; width: 106px; height: 28px;">
-            <div style="position: absolute; top: 0; right: 0; width: 2px; height: 15px; background: #795548;"></div>
-            <div style="position: absolute; top: 14px; left: 0; width: 100%; height: 2px; background: #795548;"></div>
-            <div style="position: absolute; top: 14px; left: 0; width: 2px; height: 14px; background: #795548;"></div>
-        </div>
-
-    </div>
-
-
-    <!-- ПОКОЛЕНИЕ 1: РЫБИНСКАЯ А.А. + ЗЕНИН Н.А. -->
-    <div class="generation">
-        <div class="couple">
-            <div class="person" data-id="RybinskayaAA"></div>
-            <div class="marriage-box" data-marriage="zeninParents">
-                <div class="marriage-date"></div>
-                <div class="marriage-line"></div>
+                <!-- Пара родителей Зенина Николая Андреевича -->
+                <div class="couple-wrapper">
+                    <div class="couple">
+                        <div class="person" data-id="ZeninaMS"></div>
+                        <div class="marriage-box" data-marriage="zeninFish">
+                            <div class="marriage-date"></div>
+                            <div class="marriage-line"></div>
+                        </div>
+                        <div class="person" data-id="ZeninAI"></div>
+                    </div>
+                </div>
             </div>
-            <div class="person" data-id="ZeninNA"></div>
+
+            <!-- Две раздельные «ступеньки» от каждой верхней пары к своему ребенку -->
+            <div style="display: flex; justify-content: center; gap: 205px;">
+                <div style="position: relative; width: 106px; height: 28px;">
+                    <div style="position: absolute; top: 0; left: 0; width: 2px; height: 15px; background: #795548;"></div>
+                    <div style="position: absolute; top: 14px; left: 0; width: 100%; height: 2px; background: #795548;"></div>
+                    <div style="position: absolute; top: 14px; right: 0; width: 2px; height: 14px; background: #795548;"></div>
+                </div>
+                <div style="position: relative; width: 106px; height: 28px;">
+                    <div style="position: absolute; top: 0; right: 0; width: 2px; height: 15px; background: #795548;"></div>
+                    <div style="position: absolute; top: 14px; left: 0; width: 100%; height: 2px; background: #795548;"></div>
+                    <div style="position: absolute; top: 14px; left: 0; width: 2px; height: 14px; background: #795548;"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ПОКОЛЕНИЕ 1: РЫБИНСКАЯ А.А. + ЗЕНИН Н.А. (СЛЕВА) И РОДИТЕЛИ ДМИТРИЯ (СПРАВА) -->
+        <div style="position: relative; display: flex; justify-content: center; align-items: flex-start;">
+            
+            <!-- Левая пара (смещена влево на -118px, ровно под своими родителями и ровно над своими детьми) -->
+            <div style="display: flex; flex-direction: column; align-items: center; transform: translateX(-118px);">
+                <div class="couple">
+                    <div class="person" data-id="RybinskayaAA"></div>
+                    <div class="marriage-box" data-marriage="zeninParents">
+                        <div class="marriage-date"></div>
+                        <div class="marriage-line"></div>
+                    </div>
+                    <div class="person" data-id="ZeninNA"></div>
+                </div>
+                <!-- Линия вниз к четверым детям Зениных -->
+                <div class="connector-down"></div>
+            </div>
+
+            <!-- Правая пара: Родители Филатова Дмитрия Николаевича (абсолютно позиционирована справа) -->
+            <div style="position: absolute; left: 50%; margin-left: 125px; top: 0; display: flex; flex-direction: column; align-items: center;">
+                <div class="couple">
+                    <div class="person" data-id="filatov_mother"></div>
+                    <div class="marriage-box" data-marriage="filatovParents">
+                        <div class="marriage-date"></div>
+                        <div class="marriage-line"></div>
+                    </div>
+                    <div class="person" data-id="filatov_father"></div>
+                </div>
+                <!-- Вертикальная линия вниз к карточке Дмитрия -->
+                <div style="width: 2px; height: 24px; background: #795548; margin: 0 auto;"></div>
+            </div>
+
         </div>
     </div>
-
-    <!-- Линия вниз от родителей Зениных к их детям -->
-    <div class="connector-down"></div>
 
     <!-- ПОКОЛЕНИЕ 2: ДВА БРАТА СЛЕВА + СЕМЬЯ АНАСТАСИИ И ДМИТРИЯ СПРАВА -->
     <div class="children-branch">
@@ -303,7 +324,7 @@
         // Заполнение карточек на схеме данными из data.js (заготовки-рыба — как запасной вариант)
         document.querySelectorAll('.person').forEach(card => {
             const id = card.getAttribute('data-id');
-            const p = hasData ? (familyData[id] || fishData[id]) : fishData[id];
+            const p = hasData ? familyData[id] : null;
             if (p) {
                 card.innerHTML = `<img src="${p.img}" alt=""><div class="name">${p.name}</div><div class="role">${p.role}</div>`;
                 card.onclick = () => {
